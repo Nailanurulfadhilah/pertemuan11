@@ -53,10 +53,10 @@ class Keranjang_produk_model extends CI_Model
         return ($this->db->affected_rows() != 1) ? false : true;
     }
 
-    // Hapus data keranjang_produk
-    public function hapus($id)
-    {
-        $this->db->delete($this->_table, array('id_keranjang_produk' => $id));
-        return ($this->db->affected_rows() != 1) ? false : true;
-    }
+    // Hapus data keranjang_produk berdasarkan keranjang_id
+public function hapus($id)
+{
+    $this->db->delete($this->_table, array('keranjang_id' => $id));
+    return ($this->db->affected_rows() > 0) ? true : false;
+}
 }
